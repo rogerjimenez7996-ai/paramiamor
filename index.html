@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Valentín 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    :root{
+      --bgTop:#f69fc3;
+      --bgMid:#f37fb4;
+      --bgBot:#ffb7d5;
+
+      --card: rgba(255, 255, 255, .42);
+      --cardBorder: rgba(255,255,255,.55);
+
+      --title:#2b2b2b;
+      --sub:#6e6e6e;
+
+      --shadow: 0 28px 70px rgba(0,0,0,.22);
+      --shadowSoft: 0 14px 28px rgba(0,0,0,.14);
+    }
+
+    body{
+      font-family:"Poppins", Arial, sans-serif;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:26px;
+      overflow:hidden;
+
+      background:
+        radial-gradient(900px 650px at 20% 15%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(700px 600px at 80% 25%, rgba(255,255,255,.22), transparent 65%),
+        linear-gradient(180deg, var(--bgTop) 0%, var(--bgMid) 55%, var(--bgBot) 100%);
+    }
+
+    .card{
+      width: min(380px, 92vw);
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      background: var(--card);
+      border: 1px solid var(--cardBorder);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      text-align:center;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+
+    }
+
+    .title{
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--title);
+      margin-bottom: 6px;
+      letter-spacing:.2px;
+    }
+    .title .h{
+      font-size: 1rem;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .sub{
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--sub);
+      margin-bottom: 16px;
+    }
+
+    .question-pill{
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(0,0,0,.04);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      margin: 10px 0 16px;
+    }
+
+    .question{
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: rgba(0,0,0,.65);
+    }
+
+    /* botones */
+    .buttons{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    button{
+      border:0;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:800;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      box-shadow: var(--shadowSoft);
+      user-select:none;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    #btnSi{
+      background: linear-gradient(180deg, #2a2a2a 0%, #111 100%);
+      color:#fff;
+      padding: 14px 34px;
+      font-size: 1.05rem;
+      min-width: 150px;
+    }
+
+    #btnNo{
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      color: rgba(0,0,0,.55);
+      padding: 10px 18px;
+      font-size: .85rem;
+      min-width: 62px;
+    }
+
+    .below{
+      margin-top: 10px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: rgba(0,0,0,.45);
+    }
+
+    /* success */
+    .success{
+      display:none;
+      margin-top: 18px;
+      animation: pop .35s ease;
+    }
+    .success.show{ display:block; }
+
+    @keyframes pop{
+      0%{ transform: scale(.96); opacity:0; }
+      100%{ transform: scale(1); opacity:1; }
+    }
+
+    .yes-big{
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: rgba(0,0,0,.65);
+      margin: 4px 0 6px;
+      letter-spacing: .5px;
+    }
+
+    .success-msg{
+      font-size: .95rem;
+      font-weight: 600;
+      color: rgba(0,0,0,.50);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .img-card{
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(0,0,0,.05);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.12);
+    }
+
+    .bear-img{
+      width:100%;
+      max-width: 320px;
+      border-radius: 12px;
+      display:block;
+      margin: 0 auto;
+    }
+
+    /* Puntitos rosados */
+    .confetti-dot{
+      position: fixed;
+      top: -20px;
+      border-radius: 999px;
+      opacity: .95;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.14));
+    }
+    @keyframes fall{
+      0%   { transform: translateY(-30px) translateX(0); opacity: 0; }
+      10%  { opacity: .95; }
+      100% { transform: translateY(calc(100vh + 60px)) translateX(var(--drift)); opacity: 0; }
+    }
+
+    /* Corazones subiendo */
+    .rise-heart{
+      position: fixed;
+      top: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      animation: rise ease-out forwards;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.16));
+    }
+    @keyframes rise{
+      0%   { transform: translateX(var(--x)) translateY(0) scale(var(--s)) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateX(calc(var(--x) + var(--drift))) translateY(calc(-100vh - 120px)) scale(calc(var(--s) + .15)) rotate(var(--rot)); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="title">Hey Micaela <span class="h">💗</span></div>
+    <div class="sub">Roger tiene una pregunta...</div>
+
+    <div class="question-pill">
+      <div class="question">¿Quieres ser mi San Valentín?</div>
+    </div>
+
+    <!-- INICIO -->
+    <div id="choice-area">
+      <!-- Estado inicial: SÍ izquierda, NO derecha -->
+      <div class="buttons" id="buttonsRow">
+        <button id="btnSi">Sí 💗</button>
+        <button id="btnNo">No</button>
+      </div>
+      <div class="below">Mi corazón está indeciso</div>
+    </div>
+
+    <!-- ÉXITO -->
+    <div id="success" class="success">
+      <div class="yes-big">sí 💗</div>
+      <div class="success-msg">
+        Te quiero mucho, prepárate que te<br>
+        voy a llevar a cenar
+      </div>
+
+      <div class="img-card">
+        <img src="valentine.gif" alt="Will you be my Valentine" class="bear-img">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btnSi = document.getElementById('btnSi');
+    const btnNo = document.getElementById('btnNo');
+    const choiceArea = document.getElementById('choice-area');
+    const success = document.getElementById('success');
+    const buttonsRow = document.getElementById('buttonsRow');
+
+    // Tamaños iniciales
+    let noScale = 1;
+    let siScale = 1;
+
+    // Contador NO
+    let noClicks = 0;
+
+    // ✅ Ajusta aquí si quieres que se invierta antes o después
+    const SWAP_AFTER = 4;
+
+    // límites
+    const NO_MIN = 0.18;
+    const SI_MAX = 1.33;
+
+    // Velocidades (ajústalas si quieres)
+    const NO_STEP = 0.14;
+    const SI_STEP = 0.12;
+
+    // Aplicar escalas
+    function applyScales(){
+      btnNo.style.transform = `scale(${noScale})`;
+      btnSi.style.transform = `scale(${siScale})`;
+    }
+
+    // NO: se hace pequeño / SÍ crece / al final se invierten
+    btnNo.addEventListener('click', () => {
+      noClicks++;
+
+      noScale -= NO_STEP;
+      if (noScale < NO_MIN) noScale = NO_MIN;
+
+      siScale += SI_STEP;
+      if (siScale > SI_MAX) siScale = SI_MAX;
+
+      applyScales();
+
+      // mini vibración (sin afectar el scale final)
+      btnNo.animate(
+        [
+          { transform: `scale(${noScale}) translateX(0)` },
+          { transform: `scale(${noScale}) translateX(-6px)` },
+          { transform: `scale(${noScale}) translateX(6px)` },
+          { transform: `scale(${noScale}) translateX(0)` },
+        ],
+        { duration: 240 }
+      );
+
+      // ✅ Invertir posiciones cuando ya se presionó muchas veces:
+      // objetivo final: NO a la izquierda, SÍ grande a la derecha
+      if (noClicks >= SWAP_AFTER && buttonsRow.firstElementChild === btnSi) {
+        buttonsRow.insertBefore(btnNo, btnSi);
+      }
+    });
+
+    // SÍ: mostrar todo + efectos
+    btnSi.addEventListener('click', () => {
+      choiceArea.style.display = 'none';
+      success.classList.add('show');
+      confettiDots();
+      heartsUpBurst();
+    });
+
+    function confettiDots(){
+      const colors = ["#ff2f7a","#ff4d86","#ff6aa0","#ff8dbb","#ffb1cf"];
+      const total = 24;
+
+      for(let i=0;i<total;i++){
+        setTimeout(() => {
+          const dot = document.createElement('div');
+          dot.className = 'confetti-dot';
+
+          const size = Math.floor(Math.random() * 12) + 8;
+          dot.style.width = size + "px";
+          dot.style.height = size + "px";
+          dot.style.left = (Math.random() * 100) + "vw";
+          dot.style.background = colors[Math.floor(Math.random()*colors.length)];
+
+          const duration = (Math.random() * 2.2 + 2.2).toFixed(2);
+          dot.style.animationDuration = duration + "s";
+
+          const drift = Math.floor(Math.random() * 160) - 80;
+          dot.style.setProperty("--drift", drift + "px");
+
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), (parseFloat(duration) * 1000) + 200);
+        }, i * 90);
+      }
+    }
+
+    function heartsUpBurst(){
+      const hearts = ["💗","💖","💞","💕","❤️"];
+      const total = 75;     // más corazones
+      const spread = 46;
+
+      for(let i=0;i<total;i++){
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'rise-heart';
+          h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+
+          const x = (Math.random() * spread - spread/2).toFixed(2) + "vw";
+          h.style.setProperty("--x", x);
+
+          const drift = (Math.random() * 18 - 9).toFixed(2) + "vw";
+          h.style.setProperty("--drift", drift);
+
+          const s = (Math.random() * 0.9 + 0.75).toFixed(2);
+          h.style.setProperty("--s", s);
+
+          const rot = (Math.random() * 120 - 60).toFixed(0) + "deg";
+          h.style.setProperty("--rot", rot);
+
+          const duration = (Math.random() * 1.6 + 2.2).toFixed(2);
+          h.style.animationDuration = duration + "s";
+
+          h.style.left = (Math.random() * 100) + "vw";
+          h.style.fontSize = (Math.random() * 22 + 16).toFixed(0) + "px";
+
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), (parseFloat(duration) * 1000) + 200);
+        }, i * 40); // salen más rápido
+      }
+    }
+
+    // Inicial
+    applyScales();
+  </script>
+</body>
+</html>
